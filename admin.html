@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>만다라트 성장 일기 · 관리자</title>
+  <meta name="claude:search" content="만다라트 성장 일기의 관리자 화면. 방을 만들고 학생별 실시간 도달도, 만다라트 계획, 체크리스트, 서술 기록을 본다.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="demoBar" class="demo-bar hidden">체험 모드예요. 예시 방 코드 <b>demo</b> · 관리자 코드 <b>1234</b>. 다른 탭에서 학생 화면을 열고 체크하면 여기에 바로 보여요.</div>
+
+  <section id="login" class="wrap hidden">
+    <div class="card login">
+      <h1>👩‍🏫 관리자 화면</h1>
+      <p class="muted">학생들의 실시간 도달도와 만다라트 계획을 봐요.</p>
+      <div class="row" style="justify-content:center;margin:10px 0">
+        <button class="chip on" data-mode="enter">방 들어가기</button>
+        <button class="chip" data-mode="create">새 방 만들기</button>
+      </div>
+      <form id="adForm">
+        <label class="f" for="adRoom">방 코드 (영문·숫자 3~20자)</label>
+        <input class="input" id="adRoom" required autocomplete="off" placeholder="예: class6-1">
+        <div id="titleWrap" class="hidden">
+          <label class="f" for="adTitle">방 이름</label>
+          <input class="input" id="adTitle" maxlength="60" placeholder="예: 6학년 1반 2027 만다라트">
+        </div>
+        <label class="f" for="adCode">관리자 코드 (4자 이상)</label>
+        <input class="input" id="adCode" type="password" required autocomplete="off">
+        <p class="muted" id="adHint" style="margin:6px 0 14px">관리자 코드는 이 브라우저에 기억돼요. 학생에게 알려 주지 마세요.</p>
+        <button class="btn primary" style="width:100%" id="adBtn">들어가기</button>
+      </form>
+      <p style="margin-top:16px"><a href="index.html" class="muted">← 학생 화면</a></p>
+    </div>
+  </section>
+
+  <section id="dash" class="wrap hidden">
+    <header class="topbar">
+      <div class="who">
+        <div><b id="dTitle"></b> <span class="muted" id="dCode"></span></div>
+        <div class="muted" style="font-size:.85rem"><span class="live-dot" id="liveDot"></span><span id="liveTxt">연결 중…</span></div>
+      </div>
+      <button class="btn sm" id="shareBtn">🔗 학생 접속 주소</button>
+      <button class="btn sm ghost" id="outBtn">나가기</button>
+    </header>
+    <div class="stats">
+      <div class="card stat"><span class="muted">참여 인원</span><b id="stN">0</b></div>
+      <div class="card stat"><span class="muted">평균 도달도</span><b id="stAvg">0%</b></div>
+      <div class="card stat"><span class="muted">오늘 실천한 사람</span><b id="stToday">0</b></div>
+      <div class="card stat"><span class="muted">서술 기록 합계</span><b id="stJ">0</b></div>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <h2 class="grow" style="margin:0">학생별 도달도</h2>
+      <input class="input" id="search" placeholder="이름 찾기" style="width:160px">
+      <select class="input" id="sort" style="width:140px">
+        <option value="pct">도달도 높은 순</option><option value="low">도달도 낮은 순</option>
+        <option value="recent">최근 활동 순</option><option value="name">이름 순</option>
+      </select>
+    </div>
+    <div class="people" id="people"></div>
+  </section>
+
+  <div id="modalRoot"></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="js/recommend.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

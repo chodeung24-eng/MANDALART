@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>만다라트 성장 일기</title>
+  <meta name="claude:search" content="만다라트 목표 계획표를 9칸에서 81칸까지 골라 채우고, 칸마다 체크리스트를 체크하면 도달도가 오르는 웹앱. 목표에 맞는 세부 목표와 실천 항목을 추천하고, 서술 기록을 남길 수 있다. 도달도에 따라 캐릭터 아이템과 방 꾸미기 보상이 열리고, 관리자 화면에서 실시간 도달도를 본다.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="demoBar" class="demo-bar hidden">체험 모드예요. 내용은 이 브라우저에만 저장돼요. (예시 방 코드 <b>demo</b> · 예시 학생 PIN <b>0000</b>)</div>
+
+  <!-- 로그인 -->
+  <section id="login" class="wrap hidden">
+    <div class="card login">
+      <div class="hero" id="loginHero"></div>
+      <h1>만다라트 성장 일기</h1>
+      <p class="muted">목표를 만다라트에 나누고, 매일 실천을 체크하면 내 캐릭터가 보상을 받아요.</p>
+      <form id="loginForm">
+        <label class="f" for="lgRoom">반(방) 코드</label>
+        <input class="input" id="lgRoom" required autocomplete="off" placeholder="선생님께 받은 코드">
+        <p class="muted" id="roomTitle" style="margin:4px 0 0"></p>
+        <label class="f" for="lgName">이름</label>
+        <input class="input" id="lgName" required maxlength="20" autocomplete="off" placeholder="예: 김하늘">
+        <label class="f" for="lgPin">PIN 숫자 4자리</label>
+        <input class="input" id="lgPin" required inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="처음이면 지금 정해요">
+        <p class="muted" style="margin:6px 0 14px">처음 들어오면 이 이름과 PIN으로 내 만다라트가 만들어져요. 다음에 같은 이름·PIN으로 들어오면 이어서 할 수 있어요.</p>
+        <button class="btn primary" style="width:100%" id="lgBtn">들어가기</button>
+      </form>
+      <p style="margin-top:16px"><a href="admin.html" class="muted">관리자(선생님) 화면 →</a></p>
+    </div>
+  </section>
+
+  <!-- 메인 -->
+  <section id="main" class="wrap hidden">
+    <header class="topbar">
+      <div class="ava" id="topAva"></div>
+      <div class="who">
+        <div><b id="topName"></b><span class="lv" id="topLv"></span> <span class="muted" id="topTitle"></span></div>
+        <div class="exp"><i id="topExp" style="width:0"></i></div>
+        <div class="row" style="margin-top:4px"><span class="save-st" id="saveSt"></span><span class="grow"></span><span class="muted" id="topCount"></span></div>
+      </div>
+      <div class="pct-big" id="topPct">0%</div>
+      <button class="btn sm ghost" id="logoutBtn" title="나가기">나가기</button>
+    </header>
+    <nav class="tabs">
+      <button class="tab on" data-tab="board">🧩 만다라트</button>
+      <button class="tab" data-tab="checks">✅ 체크리스트</button>
+      <button class="tab" data-tab="journal">✍️ 기록하기</button>
+      <button class="tab" data-tab="reward">🎁 캐릭터 · 방</button>
+    </nav>
+    <div id="view"></div>
+  </section>
+
+  <div id="modalRoot"></div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/recommend.js"></script>
+  <script src="js/rewards.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
