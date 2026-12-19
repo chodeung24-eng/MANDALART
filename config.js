@@ -3,6 +3,5 @@
 // secret key(service_role)는 절대 넣지 않아요.
 window.APP_CONFIG = {
   SUPABASE_URL: 'https://tddqffzjrnzorkrkugzs.supabase.co',
-  SUPABASE_KEY: 'sb_publishable_DFikthyTUwduXHBOfOdTwQ_cu6K1SSZ
-',
+  SUPABASE_KEY: 'sb_publishable_DFikthyTUwduXHBOfOdTwQ_cu6K1SSZ',
 };
