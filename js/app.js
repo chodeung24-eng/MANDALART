@@ -15,7 +15,7 @@ const S = { tab: 'board', sel: { kind: 'goal', si: -1, ai: -1 }, recSet: 0, newI
 // ---------------- 시작 ----------------
 (async function init() {
   if (DEMO) $('#demoBar').classList.remove('hidden');
-  $('#loginHero').innerHTML = CHARACTERS.map((c) => `<span class="hero-c">${Rewards.img(`assets/thumb/${c.id}.webp`, c.name)}</span>`).join('');
+  $('#loginHero').innerHTML = CHARACTERS.map((c) => `<span class="hero-c">${Rewards.img(`thumb/${c.id}.webp`, c.name)}</span>`).join('');
   const q = new URLSearchParams(location.search);
   $('#lgRoom').value = q.get('room') || (DEMO ? 'demo' : '');
   showRoomTitle();
@@ -413,8 +413,8 @@ function openCharModal(first) {
 // ================= 보상 탭 =================
 function rewardInfo(id) {
   if (/^t\d$/.test(id)) { const t = Rewards.tiers(S.data.character).find((x) => x.id === id); return { name: t.name, thumb: t.thumb }; }
-  if (id.startsWith('room_')) { const r = ROOM_ITEMS.find((x) => 'room_' + x.id === id); return { name: r.name, thumb: `assets/thumb/room_${r.id}.webp` }; }
-  const w = WALLS.find((x) => 'wall_' + x.id === id); return { name: w.name, thumb: `assets/thumb/wall_${w.id}.webp` };
+  if (id.startsWith('room_')) { const r = ROOM_ITEMS.find((x) => 'room_' + x.id === id); return { name: r.name, thumb: `thumb/room_${r.id}.webp` }; }
+  const w = WALLS.find((x) => 'wall_' + x.id === id); return { name: w.name, thumb: `thumb/wall_${w.id}.webp` };
 }
 function renderRewardTab() {
   const d = S.data; const v = $('#view'); const pr = calcProgress(d); const jc = d.journal.length;
@@ -436,16 +436,16 @@ function renderRewardTab() {
       ${Rewards.roomHTML(d, unl)}
     </div>
     <div class="card">
-      <div class="row"><div class="mini-char">${Rewards.img(`assets/thumb/${ch.id}.webp`, ch.name)}</div><div class="grow"><h2 style="margin:0">${ch.name}</h2><span class="muted">보상을 누르면 그 모습으로 바뀌어요</span></div><button class="btn sm" id="chBtn">캐릭터 바꾸기</button></div>
+      <div class="row"><div class="mini-char">${Rewards.img(`thumb/${ch.id}.webp`, ch.name)}</div><div class="grow"><h2 style="margin:0">${ch.name}</h2><span class="muted">보상을 누르면 그 모습으로 바뀌어요</span></div><button class="btn sm" id="chBtn">캐릭터 바꾸기</button></div>
       <div class="rgrid">
-        ${card(`assets/thumb/${ch.id}.webp`, '기본 모습', '처음부터', true, !d.look || !unl.has(d.look), 'data-look=""')}
+        ${card(`thumb/${ch.id}.webp`, '기본 모습', '처음부터', true, !d.look || !unl.has(d.look), 'data-look=""')}
         ${tiers.map((t) => card(t.thumb, t.name, unl.has(t.id) ? t.cat : `${t.need}%`, unl.has(t.id), d.look === t.id && unl.has(t.id), `data-look="${t.id}"`)).join('')}
       </div>
       <h2 style="margin-top:16px">방 꾸미기 <span class="muted" style="font-size:.85rem">· 모든 캐릭터 공통</span></h2>
       <h4 class="muted" style="margin:8px 0 6px">벽지</h4>
-      <div class="rgrid small">${WALLS.map((w) => card(`assets/thumb/wall_${w.id}.webp`, w.name, lockTxt(w), unl.has('wall_' + w.id), (unl.has('wall_' + d.room.wall) ? d.room.wall : 'basic') === w.id, `data-wall="${w.id}"`)).join('')}</div>
+      <div class="rgrid small">${WALLS.map((w) => card(`thumb/wall_${w.id}.webp`, w.name, lockTxt(w), unl.has('wall_' + w.id), (unl.has('wall_' + d.room.wall) ? d.room.wall : 'basic') === w.id, `data-wall="${w.id}"`)).join('')}</div>
       <h4 class="muted" style="margin:12px 0 6px">소품 (눌러서 놓기 · 치우기)</h4>
-      <div class="rgrid small">${ROOM_ITEMS.map((r) => card(`assets/thumb/room_${r.id}.webp`, r.name, lockTxt(r), unl.has('room_' + r.id), d.room.items[r.id] && unl.has('room_' + r.id), `data-ri="${r.id}"`)).join('')}</div>
+      <div class="rgrid small">${ROOM_ITEMS.map((r) => card(`thumb/room_${r.id}.webp`, r.name, lockTxt(r), unl.has('room_' + r.id), d.room.items[r.id] && unl.has('room_' + r.id), `data-ri="${r.id}"`)).join('')}</div>
     </div></div>`;
   $('#chBtn').onclick = () => openCharModal(false);
   $$('[data-look]', v).forEach((b) => (b.onclick = () => { d.look = b.dataset.look || null; S.newIds.delete(b.dataset.look); changed({ grid: false }); renderRewardTab(); }));

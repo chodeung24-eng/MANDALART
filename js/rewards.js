@@ -1,15 +1,15 @@
 // =====================================================================
 // 캐릭터와 보상 (이미지 기반)
-//  · 큰 화면에는 원본 이미지(assets/chars, assets/rewards, assets/room)를 그대로 씁니다.
-//  · 작은 버튼·목록에는 미리보기(assets/thumb/*.webp)를 씁니다.
+//  · 큰 화면에는 원본 이미지(chars, rewards, room)를 그대로 씁니다.
+//  · 작은 버튼·목록에는 미리보기(thumb/*.webp)를 씁니다.
 //  · 보상은 t1~t8 단계로 열리고, 캐릭터를 바꿔도 같은 단계의 보상으로 이어집니다.
 // =====================================================================
 const CHARACTERS = [
-  { id: 'rabbit', name: '토끼', kind: 'animal', file: 'assets/chars/rabbit.png' },
-  { id: 'cat', name: '고양이', kind: 'animal', file: 'assets/chars/cat.png' },
-  { id: 'dog', name: '강아지', kind: 'animal', file: 'assets/chars/dog.png' },
-  { id: 'boy', name: '남자', kind: 'human', file: 'assets/chars/boy.png' },
-  { id: 'girl', name: '여자', kind: 'human', file: 'assets/chars/girl.jpg' },
+  { id: 'rabbit', name: '토끼', kind: 'animal', file: 'chars/rabbit.png' },
+  { id: 'cat', name: '고양이', kind: 'animal', file: 'chars/cat.png' },
+  { id: 'dog', name: '강아지', kind: 'animal', file: 'chars/dog.png' },
+  { id: 'boy', name: '남자', kind: 'human', file: 'chars/boy.png' },
+  { id: 'girl', name: '여자', kind: 'human', file: 'chars/girl.jpg' },
 ];
 const charOf = (id) => CHARACTERS.find((c) => c.id === id) || null;
 
@@ -72,7 +72,7 @@ const Rewards = (() => {
     const c = charOf(charId) || CHARACTERS[0];
     return REWARD_NAMES[c.id].map(([name, desc, cat], i) => ({
       id: 't' + (i + 1), need: TIER_NEED[i], name, desc, cat,
-      img: `assets/rewards/${c.id}_t${i + 1}.png`, thumb: `assets/thumb/${c.id}_t${i + 1}.webp`,
+      img: `rewards/${c.id}_t${i + 1}.png`, thumb: `thumb/${c.id}_t${i + 1}.webp`,
     }));
   };
   const ok = (r, pct, jc) => (r.needJournal != null ? jc >= r.needJournal : pct >= r.need);
@@ -86,14 +86,14 @@ const Rewards = (() => {
   const title = (pct) => TITLES.filter(([n]) => pct >= n).pop()[1];
   // 다음 보상 (도달도 기준)
   function next(pct, charId) {
-    const list = [...tiers(charId).map((t) => ({ ...t, kind: 'char' })), ...ROOM_ITEMS.filter((r) => r.need != null).map((r) => ({ ...r, kind: 'room', thumb: `assets/thumb/room_${r.id}.webp` })), ...WALLS.map((w) => ({ ...w, kind: 'wall', thumb: `assets/thumb/wall_${w.id}.webp` }))];
+    const list = [...tiers(charId).map((t) => ({ ...t, kind: 'char' })), ...ROOM_ITEMS.filter((r) => r.need != null).map((r) => ({ ...r, kind: 'room', thumb: `thumb/room_${r.id}.webp` })), ...WALLS.map((w) => ({ ...w, kind: 'wall', thumb: `thumb/wall_${w.id}.webp` }))];
     return list.filter((r) => r.need > pct).sort((a, b) => a.need - b.need)[0] || null;
   }
   // 지금 보여 줄 모습 (고른 보상이 열려 있으면 그 이미지, 아니면 기본 캐릭터)
   function look(d, unl) {
     const c = charOf(d.character) || CHARACTERS[0];
     const t = d.look && unl.has(d.look) ? tiers(c.id).find((x) => x.id === d.look) : null;
-    return t ? { img: t.img, thumb: t.thumb, name: `${c.name} · ${t.name}` } : { img: c.file, thumb: `assets/thumb/${c.id}.webp`, name: c.name };
+    return t ? { img: t.img, thumb: t.thumb, name: `${c.name} · ${t.name}` } : { img: c.file, thumb: `thumb/${c.id}.webp`, name: c.name };
   }
   const img = (src, alt, cls = '') => `<img class="${cls}" src="${src}" alt="${esc(alt)}" decoding="async" loading="lazy">`;
   // 방: 벽지 이미지 위에 소품 이미지를 겹쳐 놓기 (흰 배경은 곱하기 섞기로 방에 녹아들게)
@@ -101,8 +101,8 @@ const Rewards = (() => {
     const room = d.room || {};
     const wall = unl.has('wall_' + room.wall) ? room.wall : 'basic';
     const items = ROOM_ITEMS.filter((r) => room.items && room.items[r.id] && unl.has('room_' + r.id));
-    return `<div class="room">${img(`assets/room/wall_${wall}.png`, '내 방', 'room-wall')}
-      ${items.map((r) => `<img class="room-item" src="assets/mid/room_${r.id}.webp" alt="${esc(r.name)}" decoding="async" style="left:${r.pos[0]}%;top:${r.pos[1]}%;width:${r.pos[2]}%">`).join('')}
+    return `<div class="room">${img(`room/wall_${wall}.png`, '내 방', 'room-wall')}
+      ${items.map((r) => `<img class="room-item" src="mid/room_${r.id}.webp" alt="${esc(r.name)}" decoding="async" style="left:${r.pos[0]}%;top:${r.pos[1]}%;width:${r.pos[2]}%">`).join('')}
       ${items.length ? '' : '<span class="room-empty">도달도를 올리면 소품이 생겨요</span>'}</div>`;
   }
   return { tiers, ok, unlockedIds, level, title, next, look, img, roomHTML };
